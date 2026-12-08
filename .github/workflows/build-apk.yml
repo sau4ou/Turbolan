@@ -13,13 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project if uploaded as ZIP
+      - name: Unzip & Fix Filament Version
         run: |
           if [ -f "TurboLan3D_Kotlin_Android.zip" ]; then
             unzip -o TurboLan3D_Kotlin_Android.zip -d .
           elif ls *.zip 1> /dev/null 2>&1; then
             unzip -o *.zip -d .
           fi
+          find . -name "build.gradle.kts" -exec sed -i 's/filamentVersion = "1.81.0"/filamentVersion = "1.57.1"/g' {} +
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
